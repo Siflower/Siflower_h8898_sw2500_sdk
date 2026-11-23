@@ -342,7 +342,7 @@ static int ctc21101_fiber_config_aneg(struct phy_device *phydev)
 		return ctc21101_fiber_setup_forced(phydev);
 
 	err =  ctc21101_modify_ext(phydev, CTC21101_LINK_TIMER_CFG2_REG,
-				0, CTC21101_LTCR_EN_AUTOSEN);
+				CTC21101_LTCR_EN_AUTOSEN, 0);
 	if (err < 0)
 		return err;
 
@@ -365,10 +365,7 @@ static int ctc21101_fiber_config_aneg(struct phy_device *phydev)
 					ETHTOOL_LINK_MODE_1000baseX_Full_BIT);
 
 	err = __phy_modify_changed(phydev, MII_ADVERTISE,
-				   ADVERTISE_1000XHALF | ADVERTISE_1000XFULL |
-				   ADVERTISE_1000XPAUSE |
-				   ADVERTISE_1000XPSE_ASYM,
-				   adv);
+				   ADVERTISE_1000XFULL, adv);
 	if (err < 0)
 		return err;
 
@@ -537,18 +534,12 @@ static int ctc21101_config_init(struct phy_device *phydev)
 				   BIT(CTC21101_EN_SLEEP_SW_BIT), 0);
 	if (ret < 0)
 		goto err_restore_page;
-	
+
 	ret = ctc21101_modify_ext(phydev, CTC21101_CLOCK_GATING_REG,
 				   CTC21101_CGR_RX_CLK_EN, 0);
 	if (ret < 0)
 		goto err_restore_page;
 
-	if (priv->reg_page == CTC21101_RSSR_FIBER_SPACE) {
-		phydev->autoneg = AUTONEG_DISABLE;
-		phydev->speed = SPEED_1000;
-		phydev->duplex = DUPLEX_FULL;
-	}
-	
 	netdev_info(phydev->attached_dev,
 		"%s done, phy addr: %d, chip mode = %d, polling mode = %d\n",
 		__func__, phydev->mdio.addr,

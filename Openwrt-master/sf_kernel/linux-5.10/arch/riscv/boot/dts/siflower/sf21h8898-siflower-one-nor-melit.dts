@@ -177,9 +177,9 @@
 };
 
 &mdio1 {
-	ctcphy: ethernet-phy@0 {
+	ctcphy: ethernet-phy@5 {
 		compatible = "ethernet-phy-id0078.2013";
-		reg = <0x0>;
+		reg = <0x5>;
 	};
 };
 
