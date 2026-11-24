@@ -196,6 +196,12 @@ endif
 ifneq ($(findstring siflower-one-nor,$(PROFILE)),)
 KO_FILE_NAME="one-nor_ko"
 endif
+ifneq ($(findstring siflower-one-nor-wifi,$(PROFILE)),)
+KO_FILE_NAME="one-wifi_ko"
+endif
+ifneq ($(findstring siflower-one-nand-wifi,$(PROFILE)),)
+KO_FILE_NAME="one-wifi_ko"
+endif
 ifneq ($(findstring gw-bc-nand,$(PROFILE)),)
 KO_FILE_NAME="gw-bc-nand_ko"
 endif
